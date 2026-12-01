@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && root.child('users/'+auth.uid+'/role').val() == 'admin' && root.child('users/'+auth.uid+'/status').val() == 'active'",
+      ".write": "auth != null && root.child('users/'+auth.uid+'/role').val() == 'admin' && root.child('users/'+auth.uid+'/status').val() == 'active'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid"
+      }
+    },
+    "classes": {
+      ".write": "auth != null && root.child('users/'+auth.uid+'/role').val() == 'admin' && root.child('users/'+auth.uid+'/status').val() == 'active'",
+      "$c": {
+        "teachers": {
+          ".read": "auth != null && root.child('users/'+auth.uid+'/status').val() == 'active'"
+        },
+        "students": {
+          ".read": "auth != null && root.child('users/'+auth.uid+'/status').val() == 'active' && (root.child('users/'+auth.uid+'/role').val() == 'teacher' || root.child('users/'+auth.uid+'/role').val() == 'admin')"
+        }
+      }
+    }
+  }
+}

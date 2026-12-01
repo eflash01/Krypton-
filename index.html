@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krypton College</title>
+<style>
+:root{--a:#6366f1;--bg:#0b0b12;--card:#14141f;--line:#262636;--tx:#f4f4f8;--mu:#9a9ab0;--r:18px;--f:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6fb;--card:#fff;--line:#e4e4ef;--tx:#14141f;--mu:#62627a}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font-family:var(--f);line-height:1.5}
+body[data-c=JSS1]{--a:#22c55e;--r:28px;--f:"Trebuchet MS",system-ui,sans-serif}
+body[data-c=JSS2]{--a:#06b6d4;--r:24px;--f:"Trebuchet MS",system-ui,sans-serif}
+body[data-c=JSS3]{--a:#f59e0b;--r:20px}
+body[data-c=SS1]{--a:#8b5cf6;--r:12px;--f:Georgia,serif}
+body[data-c=SS2]{--a:#ec4899;--r:8px;--f:Georgia,serif}
+body[data-c=SS3]{--a:#ef4444;--r:4px;--f:"Courier New",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 22px;position:sticky;top:14px;margin:14px auto 0;width:min(1100px,92vw);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 30px #0002;z-index:5}
+nav .lk{display:flex;gap:22px}nav .lk a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:500}nav .lk a:hover{color:var(--tx)}
+nav button{padding:8px 16px;font-size:13px}
+@media(max-width:820px){nav .lk{display:none}nav{border-radius:22px;padding:12px 14px}}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--a)}
+button,.btn{background:var(--a);color:#fff;border:0;padding:10px 18px;border-radius:999px;font:600 14px var(--f);cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--line)}button.d{background:#ef4444}
+.hero{text-align:center;padding:12vh 5vw 8vh;background:radial-gradient(60% 50% at 50% 0,color-mix(in srgb,var(--a) 35%,transparent),transparent)}
+.hero h1{font-size:clamp(40px,8vw,84px);line-height:1.02;letter-spacing:-2px;max-width:900px;margin:0 auto 20px}
+.hero p{color:var(--mu);max-width:560px;margin:0 auto 28px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0 5vw 60px;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin-bottom:6px}.mu{color:var(--mu);font-size:14px}
+main{max-width:1100px;margin:auto;padding:30px 5vw}h2{margin:0 0 16px;letter-spacing:-1px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+input,select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:15px var(--f);margin:6px 0 12px}
+label{font-size:13px;color:var(--mu)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}.tag.x{background:#ef444422;color:#ef4444}
+.login{max-width:400px;margin:10vh auto;padding:0 5vw}.chk{display:inline-flex;gap:6px;align-items:center;margin:0 12px 8px 0;color:var(--tx)}.chk input{width:auto;margin:0}
+.lg{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.lgL{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 88%,#0000),#1e1b4bdd),url(images/login.jpg) center/cover,#1e1b4b;color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.lgL h1{font-size:clamp(34px,5vw,56px);letter-spacing:-2px;line-height:1.05;margin-bottom:12px}.lgL p{opacity:.85;max-width:380px}
+.lgR{display:flex;align-items:center;justify-content:center;padding:30px}.lgR form{width:100%;max-width:380px}
+.pwr{position:relative}.pwr span{position:absolute;right:14px;top:17px;font-size:13px;color:var(--mu);cursor:pointer}
+.sw{display:flex;gap:14px;margin-top:22px;font-size:13px}.sw a{color:var(--mu);text-decoration:none;text-transform:capitalize}.sw a.on{color:var(--a);font-weight:700}
+@media(max-width:760px){.lg{grid-template-columns:1fr}.lgL{padding:24px;gap:24px}}
+.ph{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,var(--card)),var(--card));display:grid;place-items:center;font-size:56px;min-height:200px;border:1px solid var(--line)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph.h{aspect-ratio:16/7;min-height:0;font-size:96px}
+.cap{position:absolute;left:14px;bottom:12px;z-index:1;font:600 14px var(--f);color:#fff;background:#0008;padding:4px 12px;border-radius:99px}
+.logo img{height:28px;vertical-align:middle;margin-right:8px}
+#t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 20px;border-radius:16px;max-width:90vw;word-break:break-all;display:none;z-index:9}
+</style></head><body><div id="app"></div><div id="t"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword,updatePassword,reauthenticateWithCredential,EmailAuthProvider}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getDatabase,ref,get,update}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const cfg={apiKey:"AIzaSyA0oxqgggniI7B0g2A7ejCM6YJI9uRx8E4",authDomain:"krypton-college.firebaseapp.com",projectId:"krypton-college",databaseURL:"https://krypton-college-default-rtdb.firebaseio.com",storageBucket:"krypton-college.firebasestorage.app",messagingSenderId:"72094269848",appId:"1:72094269848:web:ab2be30189540370316bed"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const A=document.getElementById("app"),CL=["JSS 1","JSS 2","JSS 3","SS 1","SS 2","SS 3"];
+const E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const t=document.getElementById("t");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",15000)};
+const MSG={"auth/invalid-credential":"Wrong email or password.","auth/email-already-in-use":"That email already has an account.","auth/weak-password":"Password must be at least 6 characters.","auth/wrong-password":"Current password is wrong."};
+const err=x=>toast(MSG[x.code]||x.message);
+let me=null,tab="users",users=[],want=null;
+const $=id=>document.getElementById(id);
+const bar=r=>`<nav><div class="logo"><img src="images/logo.png" alt="" onerror="this.remove()"><b>Krypton</b> College</div><div>${r?`<span class="mu">${E(me.name)} · ${E(me.role)} </span><button class="g" onclick="out()">Log out</button>`:`<button onclick="go('login')">Log in</button>`}</div></nav>`;
+function landing(){document.body.removeAttribute("data-c");const cols=["#22c55e","#06b6d4","#f59e0b","#8b5cf6","#ec4899","#ef4444"];
+A.innerHTML=`<nav><div class="logo"><img src="images/logo.png" alt="" onerror="this.remove()"><b>Krypton</b> College</div><div class="lk"><a href="#about">About</a><a href="#classes">Classes</a><a href="#admissions">Admissions</a><a href="#contact">Contact</a></div><div><button onclick="go('login','admin')">Admin login</button> <button class="g" onclick="go('login','teacher')">Teacher login</button> <button class="g" onclick="go('login','student')">Student login</button></div></nav>
+<section class="hero"><h1>Where bright minds grow.</h1><p>Krypton College connects administrators, teachers and students in one simple portal.</p><button onclick="go('login','admin')">Admin login</button> <button class="g" onclick="go('login','teacher')">Teacher login</button> <button class="g" onclick="go('login','student')">Student login</button></section>
+<section style="max-width:1100px;margin:0 auto 50px;padding:0 5vw"><div class="ph h">🎓<img src="images/hero.jpg" alt="Krypton College campus" onerror="this.remove()"></div></section>
+<section class="grid" id="about">${[["📚","Quality learning","Structured classes from JSS 1 to SS 3."],["👩‍🏫","Dedicated teachers","Guiding every student, every term."],["🔒","Secure portal","Accounts are issued by the school admin."],["🎓","Your own space","A dashboard made for your class."]].map(c=>`<div class="card"><h3>${c[0]} ${c[1]}</h3><p class="mu">${c[2]}</p></div>`).join("")}</section>
+<section style="max-width:1100px;margin:auto;padding:0 5vw 40px"><h2>Life at Krypton</h2><div class="grid" style="padding:0">${[["🏫","classroom","In the classroom"],["📚","library","The library"],["🏅","sports","Sports and activities"]].map(g=>`<div class="ph">${g[0]}<img src="images/${g[1]}.jpg" alt="${g[2]}" onerror="this.remove()"><span class="cap">${g[2]}</span></div>`).join("")}</div></section>
+<section class="grid" style="text-align:center"><div class="card"><h2>6</h2><span class="mu">Classes, JSS 1 – SS 3</span></div><div class="card"><h2>1</h2><span class="mu">Portal for everyone</span></div><div class="card"><h2>24/7</h2><span class="mu">Access to your dashboard</span></div></section>
+<section id="classes" style="max-width:1100px;margin:auto;padding:0 5vw 40px"><h2>Our classes</h2><div class="grid" style="padding:0">${CL.map((c,i)=>`<div class="card" style="border-top:4px solid ${cols[i]}"><h3>${c}</h3><p class="mu">${i<3?"Junior Secondary":"Senior Secondary"}</p></div>`).join("")}</div></section>
+<section id="admissions" style="max-width:1100px;margin:auto;padding:0 5vw 40px"><div class="card" style="text-align:center;padding:40px"><h2>Admissions</h2><p class="mu">To join Krypton College, contact the school office. Once admitted, the admin creates your portal account for you.</p></div></section>
+<footer id="contact" style="border-top:1px solid var(--line);padding:30px 5vw;text-align:center" class="mu">Krypton College · Contact the school office for enquiries · © ${new Date().getFullYear()}</footer>`}
+window.go=(v,w)=>{want=w||null;v=="login"?login():landing()};
+function login(){const w=want||"admin",L=w[0].toUpperCase()+w.slice(1),ac={admin:"#6366f1",teacher:"#0ea5e9",student:"#f97316"}[w];A.innerHTML=`<div class="lg" style="--a:${ac}"><div class="lgL"><div class="logo" style="font-size:26px"><img src="images/logo.png" alt="" onerror="this.remove()"><b style="color:#fff">Krypton</b> College</div><div><h1>${L} portal</h1><p>Sign in to manage your school life in one place.</p></div><button class="g" style="color:#fff;border-color:#fff8;align-self:flex-start" onclick="go('home')">← Back to home</button></div><div class="lgR"><form onsubmit="doLogin();return false"><h2>${want?L+" login":"Welcome back"}</h2><p class="mu" style="margin-bottom:18px">Enter the details your school gave you.</p><label>Email</label><input id="em" type="email" autocomplete="username" placeholder="you@school.com"><label>Password</label><div class="pwr"><input id="pw" type="password" autocomplete="current-password" placeholder="Your password"><span onclick="sp()">Show</span></div><button style="width:100%;padding:13px">Log in</button><p class="mu" style="margin-top:14px">No sign-up here. Your account is created by the school admin.</p><div class="sw">${["admin","teacher","student"].map(r=>`<a href="#" onclick="go('login','${r}');return false" class="${r==w?"on":""}">${r}</a>`).join("")}</div></form></div></div>`}
+window.sp=()=>{const i=$("pw"),s=i.nextElementSibling;i.type=i.type=="password"?"text":"password";s.textContent=i.type=="password"?"Show":"Hide"};
+window.doLogin=async()=>{try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(x){err(x)}};
+window.out=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+ if(!u){me=null;return landing()}
+ try{const s=await get(ref(db,"users/"+u.uid));
+  if(!s.exists()){toast("No profile found for UID: "+u.uid+" | In Realtime Database create users/"+u.uid+" with name, email, role, status.");return signOut(auth)}
+  me={...s.val(),uid:u.uid};
+  if(me.status=="blocked"){toast("Your account has been blocked. Contact the admin.");return signOut(auth)}
+  if(want&&me.role!=want){const w=want;want=null;toast("This is not "+(w=="admin"?"an":"a")+" "+w+" account.");return signOut(auth)}want=null;
+  me.role=="admin"?admin():me.role=="teacher"?teacher():student()}catch(x){err(x);signOut(auth)}});
+const pwCard=()=>`<div class="card" style="margin-top:20px;max-width:420px"><h3>Change password</h3><label>Current password</label><input id="op" type="password"><label>New password</label><input id="np" type="password"><button onclick="chPw()">Update password</button></div>`;
+window.chPw=async()=>{try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,$("op").value));await updatePassword(u,$("np").value);$("op").value=$("np").value="";toast("Password updated ✓")}catch(x){err(x)}};
+async function loadUsers(){const v=(await get(ref(db,"users"))).val()||{};users=Object.entries(v).map(([id,u])=>({id,...u}))}
+async function admin(){await loadUsers();document.body.removeAttribute("data-c");
+ const T=t=>`<button class="${tab==t?"":"g"}" onclick="tab='${t}';admin()">${{users:"All users",new:"Create account",pw:"Password"}[t]}</button>`;
+ window.tab=tab;let body="";
+ if(tab=="users"){body=`<input id="q" placeholder="Search name, email, role or class…" oninput="filt()"><div class="wrap"><table><thead><tr><th>Name<th>Email<th>Role<th>Class(es)<th>Status<th></tr></thead><tbody id="tb"></tbody></table></div>`}
+ if(tab=="new"){body=`<div class="card" style="max-width:640px"><div class="row"><div><label>Full name</label><input id="nn"></div><div><label>Email</label><input id="ne" type="email"></div><div><label>Temporary password</label><input id="np2" type="text"></div><div><label>Role</label><select id="nr" onchange="rl()"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div></div><div id="cs"><label>Class</label><select id="nc">${CL.map(c=>`<option>${c}</option>`)}</select></div><button onclick="mk()">Create account</button></div>`}
+ if(tab=="pw")body=pwCard();
+ A.innerHTML=bar(1)+`<main><h2>Admin dashboard</h2><div class="grid" style="padding:0 0 20px"><div class="card"><h3>${users.filter(u=>u.role=="student").length}</h3><span class="mu">Students</span></div><div class="card"><h3>${users.filter(u=>u.role=="teacher").length}</h3><span class="mu">Teachers</span></div><div class="card"><h3>${users.filter(u=>u.status=="blocked").length}</h3><span class="mu">Blocked</span></div></div><div class="tabs">${T("users")}${T("new")}${T("pw")}</div>${body}</main>`;
+ if(tab=="users")filt()}
+window.filt=()=>{const q=($("q")?.value||"").toLowerCase();$("tb").innerHTML=users.filter(u=>JSON.stringify(u).toLowerCase().includes(q)).map(u=>`<tr><td>${E(u.name)}<td>${E(u.email)}<td><span class="tag">${u.role}</span><td>${E(u.role=="teacher"?(u.classes||[]).join(", "):u.class||"—")}<td><span class="tag ${u.status=="blocked"?"x":""}">${u.status}</span><td>${u.id==me.uid?"":`<button class="${u.status=="blocked"?"":"d"}" onclick="tog('${u.id}','${u.status}')">${u.status=="blocked"?"Unblock":"Block"}</button>`}</tr>`).join("")};
+window.tog=async(id,s)=>{await update(ref(db,"users/"+id),{status:s=="blocked"?"active":"blocked"});admin()};
+window.rl=()=>{const r=$("nr").value;$("cs").innerHTML=r=="student"?`<label>Class</label><select id="nc">${CL.map(c=>`<option>${c}</option>`)}</select>`:r=="teacher"?`<label>Classes taught</label><div>${CL.map(c=>`<label class="chk"><input type="checkbox" value="${c}">${c}</label>`).join("")}</div>`:""};
+window.mk=async()=>{const name=$("nn").value.trim(),email=$("ne").value.trim(),pw=$("np2").value,role=$("nr").value;if(!name||!email||pw.length<6)return toast("Fill all fields (password 6+ chars).");
+ try{const a2=getAuth(initializeApp(cfg,"sec"+Date.now()));const c=await createUserWithEmailAndPassword(a2,email,pw);await signOut(a2);
+ const d={name,email,role,status:"active"};if(role=="student")d.class=$("nc").value;if(role=="teacher")d.classes=[...document.querySelectorAll("#cs input:checked")].map(i=>i.value);
+ const up={["users/"+c.user.uid]:d};if(role=="student")up["classes/"+d.class.replace(" ","")+"/students/"+c.user.uid]={name,email};if(role=="teacher")d.classes.forEach(k=>up["classes/"+k.replace(" ","")+"/teachers/"+c.user.uid]={name});await update(ref(db),up);toast("Account created ✓");tab="users";admin()}catch(x){err(x)}};
+async function teacher(){document.body.removeAttribute("data-c");const cs=me.classes||[];
+ const rows=await Promise.all(cs.map(async c=>[c,Object.values((await get(ref(db,"classes/"+c.replace(" ","")+"/students"))).val()||{})]));
+ A.innerHTML=bar(1)+`<main><h2>Hello, ${E(me.name)}</h2>${cs.length?"":'<p class="mu">No classes assigned yet. Ask the admin.</p>'}<div class="grid" style="padding:0">${rows.map(([c,s])=>`<div class="card"><h3>${c} <span class="tag">${s.length} students</span></h3>${s.map(x=>`<p class="mu">${E(x.name)} · ${E(x.email)}${x.status=="blocked"?" (blocked)":""}</p>`).join("")||'<p class="mu">No students yet.</p>'}</div>`).join("")}</div>${pwCard()}</main>`}
+async function student(){const k=me.class.replace(" ","");document.body.dataset.c=k;
+ const t=Object.values((await get(ref(db,"classes/"+k+"/teachers"))).val()||{});
+ const em={JSS1:"🌱",JSS2:"🚀",JSS3:"⚡",SS1:"🔭",SS2:"🧬",SS3:"🎓"}[k];
+ A.innerHTML=bar(1)+`<section class="hero" style="padding:8vh 5vw 5vh"><h1 style="font-size:clamp(34px,6vw,60px)">${em} Hi, ${E(me.name.split(" ")[0])}!</h1><p>Welcome to ${E(me.class)}.</p></section><main style="padding-top:0"><div class="grid" style="padding:0"><div class="card"><h3>My profile</h3><p class="mu">${E(me.name)}<br>${E(me.email)}<br>Class: ${E(me.class)}</p></div><div class="card"><h3>My teachers</h3>${t.map(x=>`<p class="mu">${E(x.name)}</p>`).join("")||'<p class="mu">None assigned yet.</p>'}</div></div>${pwCard()}</main>`}
+</script></body></html>
